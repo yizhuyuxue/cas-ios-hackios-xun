@@ -1,0 +1,64 @@
+# === Apple 版权 / IPSW 提取产物（绝不能入库） ===
+*.apfs
+*.img
+*.img3
+*.img4
+*.dmg
+*.ipsw
+/mach.*
+/dyld_shared_cache*
+/System/
+/usr/
+/Library/
+/bin/
+/sbin/
+/etc/
+/var/
+
+# === 构建产物 / 大文件 ===
+*.bin
+*.payload
+*.raw
+*.log
+*.elf
+*.o
+*.a
+*.dylib
+*.so
+build/
+out/
+dist/
+trash/
+
+# === 截图 / 证据（含设备隐私，留在本地） ===
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+
+# === WinUsb 守护进程运行时文件 ===
+winfb_cmd.txt
+winfb_out.txt
+winfb_ready.txt
+win_memmap.log
+win_screen.raw
+win_loader.log
+
+# === 本地设备隐私 / 配置 ===
+device/device.conf
+*.local
+.env
+secrets.*
+
+# === 编辑器 / 系统 ===
+.vscode/
+.idea/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+
+# === 注意 ===
+# 上面用 `/` 前缀的规则只匹配仓库根目录，子模块内由各自 .gitignore 管理。
+# 新增文件时先问：这是文档/脚本/模板吗？Apple 产物与隐私数据一律不提交。

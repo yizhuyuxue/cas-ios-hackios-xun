@@ -1,0 +1,46 @@
+# device.conf.example — 设备参数模板
+#
+# 复制为 device.conf（已被 .gitignore 排除）后，按自己设备填写。
+# 每个值都标注出处，禁止猜测；真机验证通过后再回写文档。
+# 本示例值来自小米 10 Ultra（cas / kona / SM8250），仅供格式参考。
+
+[device]
+name        = <YOUR_DEVICE_CODENAME>
+board       = <YOUR_BOARD>
+soc         = <YOUR_SOC>
+# 出处：设备树 / xbl.img / boot.img 反编译
+
+[usb]
+loader_vid  = 18D1
+loader_pid  = D00D
+loader_iface_guid = <YOUR_WINUSB_INTERFACE_GUID>
+# 出处：Windows 设备管理器 → 设备实例路径
+
+[framebuffer]
+width       = 1080
+height      = 2340
+stride      = 4320           # width * 4 (BGRA)
+refresh_hz  = 120
+intf_base   = 0xae36000      # DPU INTF1，出处：mdss_dsi0 / mdp_intf_base
+# 出处：设备树 dsc_vid / mdss / dpu 节点
+
+[cpu]
+bootcpu     = 7
+cpus        = 7              # 刻意留一核给 loader USB（运行中抓日志/截图）
+cpufreq     = 1              # 1=拉满三组频率；2=额外触发 membench，不要用
+
+[wifi]
+mac         = <YOUR_WIFI_MAC>
+# 出处：设备自身 Wi-Fi 控制器地址。必须本地填写，绝不能提交到仓库。
+
+[boot]
+loader_return_after = 900    # 15 分钟后内核主动返回 loader（长期稳定证据）
+sb_delay            = 8
+epoch               = <EPOCH>
+# 出处：真机 A/B 验证，见 docs/analysis/
+
+[notes]
+# 不照搬其它机型的参数：
+# - fb_queue=1 / dl_max / fb_flip 针对 iOS 26 双 surface，本地 iOS 16.5 不适用
+# - GPU 升频（342→1100MHz）依赖 SM8750 Adreno 8xx，本地 A650 GMU 固定 200MHz
+# - adreno_nomeasure 是 SM8350 专有，本地 SM8250 无此实现
